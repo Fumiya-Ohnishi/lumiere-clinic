@@ -1,0 +1,273 @@
+/* ============================================================
+   LUMIÈRE CLINIC — Animations & Motion
+   ============================================================ */
+
+/* ──────────────────────────────────────────
+   1. Keyframes
+   ────────────────────────────────────────── */
+
+/* Preloader bar fill */
+@keyframes preloader-bar {
+  from { width: 0%; }
+  to   { width: 100%; }
+}
+
+/* Preloader logo fade */
+@keyframes preloader-fade-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Scroll indicator line */
+@keyframes scroll-line {
+  0%   { transform: scaleY(0); transform-origin: top;    opacity: 0; }
+  30%  { transform: scaleY(1); transform-origin: top;    opacity: 1; }
+  70%  { transform: scaleY(1); transform-origin: bottom; opacity: 1; }
+  100% { transform: scaleY(0); transform-origin: bottom; opacity: 0; }
+}
+
+/* Hero entrance — text */
+@keyframes hero-text-in {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Gold rule expand */
+@keyframes rule-expand {
+  from { width: 0; }
+  to   { width: 100%; }
+}
+
+/* Subtle float (stat cards, deco elements) */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-8px); }
+}
+
+/* Pulse ring */
+@keyframes pulse-ring {
+  0%   { transform: scale(1);   opacity: .6; }
+  100% { transform: scale(1.5); opacity: 0; }
+}
+
+/* Reveal base (used by IntersectionObserver) */
+@keyframes reveal-up {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes reveal-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes reveal-right {
+  from { opacity: 0; transform: translateX(-30px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes reveal-left {
+  from { opacity: 0; transform: translateX(30px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+/* Scale in */
+@keyframes scale-in {
+  from { opacity: 0; transform: scale(.96); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+/* ──────────────────────────────────────────
+   2. Reveal System (Intersection Observer)
+   ────────────────────────────────────────── */
+
+/* All reveal elements start invisible */
+.reveal {
+  opacity: 0;
+  will-change: opacity, transform;
+}
+
+/* After JS adds .is-visible, run the animation */
+.reveal.is-visible {
+  animation-duration: 0.72s;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  animation-fill-mode: both;
+}
+
+.reveal--fade-up.is-visible    { animation-name: reveal-up; }
+.reveal--fade-in.is-visible    { animation-name: reveal-in; }
+.reveal--fade-right.is-visible { animation-name: reveal-right; }
+.reveal--fade-left.is-visible  { animation-name: reveal-left; }
+.reveal--scale.is-visible      { animation-name: scale-in; }
+
+/* Stagger delays via data-delay attribute */
+.reveal[data-delay="1"].is-visible { animation-delay: 0.08s; }
+.reveal[data-delay="2"].is-visible { animation-delay: 0.16s; }
+.reveal[data-delay="3"].is-visible { animation-delay: 0.24s; }
+.reveal[data-delay="4"].is-visible { animation-delay: 0.32s; }
+.reveal[data-delay="5"].is-visible { animation-delay: 0.40s; }
+.reveal[data-delay="6"].is-visible { animation-delay: 0.48s; }
+
+/* ──────────────────────────────────────────
+   3. Hero Entrance Animations
+   ────────────────────────────────────────── */
+
+/* Hero elements animate in after preloader */
+.hero-loaded .hero__eyebrow {
+  animation: hero-text-in 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
+}
+.hero-loaded .hero__title {
+  animation: hero-text-in 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.35s both;
+}
+.hero-loaded .hero__desc {
+  animation: hero-text-in 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.5s both;
+}
+.hero-loaded .hero__actions {
+  animation: hero-text-in 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.65s both;
+}
+.hero-loaded .hero__visual-frame {
+  animation: reveal-in 1s cubic-bezier(0.22, 1, 0.36, 1) 0.4s both;
+}
+.hero-loaded .hero__stat {
+  animation: reveal-in 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.9s both;
+}
+.hero-loaded .hero__scroll {
+  animation: reveal-in 1s cubic-bezier(0.22, 1, 0.36, 1) 1.1s both;
+}
+
+/* ──────────────────────────────────────────
+   4. Persistent Motion (after entrance)
+   ────────────────────────────────────────── */
+
+/* Stat card float */
+.hero__stat--1 {
+  animation: float 6s ease-in-out 2s infinite;
+}
+.hero__stat--2 {
+  animation: float 7s ease-in-out 3s infinite;
+}
+
+/* Scroll line */
+.hero__scroll-line {
+  animation: scroll-line 2.4s ease-in-out 1.5s infinite;
+}
+
+/* Decorative deco rotate very slowly */
+.hero__visual-deco--1 {
+  animation: float 8s ease-in-out 1s infinite;
+}
+
+/* ──────────────────────────────────────────
+   5. Micro-interactions
+   ────────────────────────────────────────── */
+
+/* Button glow on focus */
+.btn--primary:focus-visible {
+  box-shadow: 0 0 0 3px rgba(28,53,87,.3), 0 4px 20px rgba(28,53,87,.18);
+}
+
+/* Service card icon color on hover */
+.service-card:hover .service-card__icon {
+  color: var(--c-navy);
+  transition: color 0.3s ease;
+}
+
+/* Feature number subtle shift */
+.feature-item:hover .feature-item__num {
+  transform: translateY(-4px);
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), color 0.4s;
+}
+
+/* Flow step number circle fill */
+.flow-step__num {
+  transition:
+    background 0.4s ease,
+    border-color 0.4s ease,
+    box-shadow 0.4s ease;
+}
+
+/* Testimonial quote mark color shift */
+.testimonial-card:hover::before {
+  color: rgba(168,144,112,.2);
+  transition: color 0.4s ease;
+}
+
+/* Pricing card features line color */
+.pricing-card--featured .pricing-card__features li::before {
+  background: rgba(196,170,136,.5);
+}
+
+/* ──────────────────────────────────────────
+   6. Page Load Fade
+   ────────────────────────────────────────── */
+.page-transition-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9990;
+  background: var(--c-ivory);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+/* ──────────────────────────────────────────
+   7. Header scroll state animation
+   ────────────────────────────────────────── */
+.header {
+  will-change: height, background, backdrop-filter;
+}
+/* Logo mark subtle color shift on scroll */
+.header.is-scrolled .header__logo-main {
+  transition: color 0.4s ease;
+}
+
+/* ──────────────────────────────────────────
+   8. FAQ answer reveal
+   ────────────────────────────────────────── */
+.faq-item__answer {
+  transition: max-height 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ──────────────────────────────────────────
+   9. Counter animation
+   ────────────────────────────────────────── */
+.hero__stat-num {
+  display: inline-block;
+  transition: opacity 0.3s;
+}
+
+/* ──────────────────────────────────────────
+   10. Reduced Motion
+   ────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .reveal {
+    opacity: 1;
+    animation: none !important;
+  }
+
+  .hero__stat--1,
+  .hero__stat--2,
+  .hero__visual-deco--1,
+  .hero__scroll-line {
+    animation: none !important;
+  }
+
+  .preloader__progress {
+    animation: none !important;
+    width: 100%;
+  }
+
+  /* Skip preloader for reduced motion */
+  .preloader {
+    animation: none !important;
+  }
+}
