@@ -1,0 +1,10 @@
+.root {
+  padding: var(--section-py) 0;
+  background: var(--color-bg-primary);
+}
+
+.container {
+  max-width: var(--container-narrow);
+  margin: 0 auto;
+  padding: 0 var(--space-8);
+}

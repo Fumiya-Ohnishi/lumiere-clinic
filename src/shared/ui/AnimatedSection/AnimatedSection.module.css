@@ -1,0 +1,46 @@
+.root {
+  transition: opacity var(--transition-slow), transform var(--transition-slow);
+  will-change: opacity, transform;
+}
+
+/* fadeUp */
+.fadeUp {
+  opacity: 0;
+  transform: translateY(32px);
+}
+
+.fadeUp.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* fadeIn */
+.fadeIn {
+  opacity: 0;
+}
+
+.fadeIn.visible {
+  opacity: 1;
+}
+
+/* slideLeft */
+.slideLeft {
+  opacity: 0;
+  transform: translateX(-40px);
+}
+
+.slideLeft.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* slideRight */
+.slideRight {
+  opacity: 0;
+  transform: translateX(40px);
+}
+
+.slideRight.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
